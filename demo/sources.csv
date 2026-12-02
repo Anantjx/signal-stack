@@ -1,0 +1,49 @@
+company,category,title,url,reason
+MeetUniversity,Customers,Yocket public study-abroad forum,https://yocket.com/feed,See student-authored questions about shortlisting funding and visa paperwork.
+MeetUniversity,Customers,College Confidential international discussion,https://talk.collegeconfidential.com/c/international-students/27,Look for international applicant concerns about financial aid and college choice.
+MeetUniversity,Customers,UKCISA student advice,https://www.ukcisa.org.uk/student-advice/,Monitor common questions about arriving in the UK and staying compliant during study.
+MeetUniversity,Customers,EducationUSA application guidance,https://educationusa.state.gov/your-5-steps-us-study,See the sequence of application and financial decisions applicants must navigate.
+MeetUniversity,Customers,UCAS dates and deadlines,https://www.ucas.com/applying/applying-university/dates-and-deadlines-uni-applications,Identify next application deadlines that applicants are likely to ask about.
+MeetUniversity,Customers,ICEF analysis of international student survey,https://monitor.icef.com/2026/10/new-research-shows-that-policies-visa-prospects-and-ai-are-increasingly-on-the-minds-of-international-students-choosing-where-to-study/,Review reported applicant priorities while accounting for survey date and sample composition.
+MeetUniversity,Competitors,IDP India,https://www.idp.com/india/,Track counselling services and destination offers competing for Indian applicants.
+MeetUniversity,Competitors,Edwise International,https://www.edwiseinternational.com/,Track education fairs and services from another Indian study-abroad agency.
+MeetUniversity,Competitors,LeapScholar,https://leapscholar.com/,Track the combination of test preparation and overseas counselling as an alternative.
+MeetUniversity,Competitors,Leverage Edu,https://leverageedu.com/,Monitor digital admissions counselling and financing-related offerings.
+MeetUniversity,Competitors,Edvoy,https://edvoy.com/,Compare its self-serve discovery and application pathway with guided counselling.
+MeetUniversity,Competitors,Yocket,https://yocket.com/,Compare Yocket's public university discovery and counsellor offerings.
+MeetUniversity,Competitors,KC Overseas Education,https://www.studies-overseas.com/,Compare the listed study-abroad counselling and application services.
+MeetUniversity,Competitors,StudyIn India,https://www.studyin-uk.in/,Track a provider competing on UK student admissions support.
+MeetUniversity,Competitors,Yocket comparison of Indian agencies,https://yocket.com/blog/best-study-abroad-consultants-in-india,Map named substitutes and compare public claims with official agency pages.
+MeetUniversity,Competitors,LeapScholar comparison of Indian agencies,https://leapscholar.com/blog/top-ten-overseas-education-consultants-in-india,Identify alternative providers and corroborate comparable services with their own websites.
+MeetUniversity,Market,UK Home Office study migration statistics,https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-september-2026/why-do-people-come-to-the-uk-study,Measure recent student visa volumes and destination demand from official data.
+MeetUniversity,Market,UK Graduate visa,https://www.gov.uk/graduate-visa,Track post-study visa duration and deadlines that can change the value of a UK degree.
+MeetUniversity,Market,UK Budget policy on the Graduate route,https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html,Distinguish announced policy on Graduate visa duration from rules already in force.
+MeetUniversity,Market,UK Parliament immigration changes tracker,https://commonslibrary.parliament.uk/research-briefings/cbp-10267/,Distinguish rules in force from proposals when advising UK applicants.
+MeetUniversity,Market,UK Student visa financial proof,https://www.gov.uk/student-visa/money,Track official minimum funds and how long evidence of funds must be held.
+MeetUniversity,Market,Australia migration amendment register,https://www.legislation.gov.au/F2026L01607/latest/text,Check the primary instrument for new charges and applicability to Australian student visa applicants.
+MeetUniversity,Market,Australia onshore fee industry coverage,https://thekoalanews.com/onshore-penalty-government-makes-international-graduates-pay-1500-more-to-stay-in-australia/,Identify which applicant cohorts need updated visa cost guidance and verify against the instrument.
+MeetUniversity,Market,Canada IRCC immigration levels,https://www.canada.ca/en/immigration-refugees-citizenship/corporate/immigration-system/levels/supplementary-immigration-levels-2027-2029.html,Watch federal targets for new international student arrivals.
+MeetUniversity,Market,Canada study permit proof of funds,https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html,Track proof-of-funds thresholds relevant to Canadian study planning.
+MeetUniversity,Market,New Zealand immigration news,https://www.immigration.govt.nz/about-us/news-centre/,Watch official student and post-study work visa announcements.
+MeetUniversity,Market,UKVI credibility interview coverage,https://hjt-training.co.uk/uk-immigration-news/27-november-2026/,Assess whether applicant preparation should cover common issues reported for credibility interviews.
+MeetUniversity,Market,UK study applicant funding and deadlines,https://www.eduquantica.com/news,Find dated funding or admissions developments and follow the cited official sources before acting.
+Automattic,Customers,WordPress.org support community,https://wordpress.org/support/forums/,Identify repeated editor publishing and plugin problems raised by users.
+Automattic,Customers,WordPress.com support forums,https://wordpress.com/forums/,Monitor hosted site customers' complaints and migration questions.
+Automattic,Competitors,Ghost changelog,https://ghost.org/changelog/,Track features of a publishing and memberships substitute.
+Automattic,Competitors,Webflow product updates,https://webflow.com/updates,Watch product or workflow changes for a substitute in hosted site building.
+Automattic,Market,WordPress project news RSS,https://wordpress.org/news/feed/,Track dated core releases and release candidates affecting hosted publishers.
+Automattic,Market,WooCommerce developer RSS,https://developer.woocommerce.com/feed/,Track release readiness and merchant checkout developments in the ecommerce ecosystem.
+Automattic,Market,Make WordPress Core,https://make.wordpress.org/core/,Monitor release milestones and compatibility decisions affecting hosted sites.
+Starbucks,Customers,Seasonal coffee menu comparison,https://en.as.com/latest_news/best-christmas-fast-food-drinks-in-2026-what-starbucks-dunkin-and-dutch-bros-are-offering-f202611-n,Compare how the consumer press frames seasonal drinks and flavour demand.
+Starbucks,Customers,Starbucks featured holiday drinks,https://www.starbucks.com/discover/featured-menu,Check the current US seasonal menu and featured drink descriptions from the public customer site.
+Starbucks,Competitors,Dunkin press releases,https://news.dunkindonuts.com/news,Watch major launches and promotional mechanics at a rival coffee chain.
+Starbucks,Competitors,Dutch Bros news,https://www.dutchbros.com/news-events,Monitor competing coffee offers and drive-through expansion.
+Starbucks,Competitors,Dutch Bros holiday lineup,https://www.dutchbros.com/news-events/holiday-drinks-2026,Track the launch offer directly from the competing chain.
+Starbucks,Competitors,Dunkin holiday lineup,https://news.dunkindonuts.com/news/dunkin-holiday-menu-november-2026,Track limited-time flavours and promotions directly from the competing chain.
+Starbucks,Market,Trading Economics arabica move,https://tradingeconomics.com/commodity/coffee/news/604449,Track dated arabica price and weather signals that can affect procurement.
+Starbucks,Market,Atlas coffee market analysis,https://www.atlasgto.com/en/news/2026-11-28-a-volatile-week-test-coffee-coverage-against-cash-and-arrival-risk/,Track benchmark swings and distinguish commodity quotes from delivered cost.
+Starbucks,Market,Woodpeckers global coffee roundup,https://www.woodpeckerscoffee.com/post/global-coffee-roundup-18-24-november-2026,Monitor Arabica and Robusta price divergence and volume updates.
+Starbucks,Market,European Commission deforestation regulation,https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en,Watch coffee supply-chain traceability requirements and implementation timing.
+Starbucks,Market,European Commission EUDR due diligence guide,https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation/understand-due-diligence_en,Review official due diligence guidance for green coffee imports under the revised monitoring focus.
+Starbucks,Market,Starbucks investor relations,https://investor.starbucks.com/,Track performance and dated store updates from the public investor site.
+Starbucks,Market,Starbucks Latin America press releases,https://historias.starbucks.com/en-es/stories/noticias/press-releases/,Track dated store investment and expansion from the company's own newsroom.

@@ -1,0 +1,702 @@
+{
+  "exported_at": "2026-12-01T20:24:39.972007+00:00",
+  "companies": {
+    "Buffer": {
+      "website": "https://buffer.com/",
+      "approved_by_category": {
+        "Competitors": 2,
+        "Market": 1
+      },
+      "approved_document_versions": 2,
+      "observations": [
+        {
+          "id": 2,
+          "source_id": 49,
+          "document_id": 2,
+          "url": "https://www.saasswitcher.com/blog/buffer-alternatives",
+          "title": "15 Best Buffer Alternatives in 2026 (with the channel pricing math)",
+          "observed_hash": "e1b1f6b2e538df9b2a90ad86c62eaa832409b5269ba2d2c2b8d8c7bb3d743370",
+          "evidence_snippet": "If you want the closest match to Buffer's simplicity at a lower cost, start with SocialPilot or Publer. If you post mostly to Instagram and want stronger visual planning, Later or Sked Social fit better. If your team has outgrown scheduling and needs real analytics or listening, Sprout Social or Metricool are the upgrade. I connected 8 channels across three schedulers this month and tracked exactly what each one billed me, down to the cent. Buffer's own math surprised me. The",
+          "kind": "html",
+          "change": "new",
+          "published_at": "2026-07-28",
+          "first_seen": "2026-12-01T20:14:05+00:00",
+          "last_seen": "2026-12-01T20:14:05+00:00",
+          "source_status": "approved"
+        },
+        {
+          "id": 1,
+          "source_id": 40,
+          "document_id": 1,
+          "url": "https://www.socialpilot.co/blog/social-media-updates",
+          "title": "Social Media Updates 2026: What’s Changing Across Platforms (Updated Monthly)",
+          "observed_hash": "4eefc1173fba9f2de1d39cbf76bde136defb5a0009c936c754521d0f38b96d16",
+          "evidence_snippet": "For years, when someone clipped or reshared your post, most of the reach went to them. In November, X changed that. Clips and photo reposts on X now count impressions for both accounts, including toward the original creator’s Creator Rewards. Instagram can now find reposts of your original Reels. YouTube Studio turns your podcast episodes into Shorts that link back to the full episode. And LinkedIn and Meta now show you, post by post and ad by ad, what’s actually working. Her",
+          "kind": "html",
+          "change": "new",
+          "published_at": "2026-11-30",
+          "first_seen": "2026-12-01T20:12:04+00:00",
+          "last_seen": "2026-12-01T20:14:07+00:00",
+          "source_status": "approved"
+        }
+      ],
+      "exact_document_hashes": {
+        "1": "4eefc1173fba9f2de1d39cbf76bde136defb5a0009c936c754521d0f38b96d16",
+        "2": "e1b1f6b2e538df9b2a90ad86c62eaa832409b5269ba2d2c2b8d8c7bb3d743370"
+      },
+      "research": [
+        {
+          "id": 1,
+          "started": "2026-12-01T20:08:49+00:00",
+          "status": "partial",
+          "finished": "2026-12-01T20:10:01+00:00",
+          "pages": [
+            {
+              "page": "Homepage",
+              "url": "https://buffer.com/",
+              "status": "fetched"
+            },
+            {
+              "page": "About",
+              "url": "https://buffer.com/about",
+              "status": "fetched"
+            },
+            {
+              "page": "Products",
+              "url": "https://buffer.com/products",
+              "status": "unavailable",
+              "message": "https://buffer.com/products returned HTTP 404."
+            },
+            {
+              "page": "Pricing",
+              "url": "https://buffer.com/pricing?cta=bufferSite-globalNav-pricing-pricing-1",
+              "status": "fetched"
+            }
+          ],
+          "error": "Used the homepage's public description as a starting point.",
+          "fact_count": 1
+        }
+      ],
+      "profile": {
+        "version": 4,
+        "facts": [
+          {
+            "id": 1,
+            "fact": "Official site description",
+            "value": "Use Buffer to manage your social media so that you can create and share your content everywhere, consistently. Try our forever free plan or upgrade for more.",
+            "status": "VERIFIED",
+            "source_url": "https://buffer.com/",
+            "evidence_snippet": "Use Buffer to manage your social media so that you can create and share your content everywhere, consistently. Try our forever free plan or upgrade for more.",
+            "use_for_discovery": true,
+            "manually_edited": false
+          },
+          {
+            "id": 2,
+            "fact": "Monitoring focus",
+            "value": "Social media scheduling, creator analytics, and social media platform updates.",
+            "status": "ASSUMPTION",
+            "source_url": null,
+            "evidence_snippet": null,
+            "use_for_discovery": true,
+            "manually_edited": true
+          }
+        ]
+      },
+      "interview": {
+        "turns": [
+          {
+            "id": 1,
+            "question": "What are some key metrics or KPIs that Buffer uses to measure the success of its social media scheduling and analytics tools?",
+            "area": "business",
+            "follow_up_to": null,
+            "order": 1,
+            "answer": "Demo assumption: prioritize social media scheduling and reporting for creators and small teams.",
+            "skipped": false,
+            "use_for_discovery": true
+          }
+        ],
+        "answered_or_skipped": 1,
+        "total": 10,
+        "complete": false
+      },
+      "competitors": [
+        {
+          "id": 5,
+          "source_id": 49,
+          "name": "SocialPilot",
+          "url": "https://www.saasswitcher.com/blog/buffer-alternatives",
+          "type": "competitor",
+          "reason": "Approved page excerpt. The fetched page compares this provider with the researched company.",
+          "evidence_snippet": "If you want the closest match to Buffer's simplicity at a lower cost, start with SocialPilot or Publer.",
+          "published_at": "2026-07-28",
+          "discovered_at": "2026-12-01T20:11:29+00:00"
+        },
+        {
+          "id": 4,
+          "source_id": 49,
+          "name": "Metricool",
+          "url": "https://www.saasswitcher.com/blog/buffer-alternatives",
+          "type": "competitor",
+          "reason": "Approved page excerpt. The fetched page compares this provider with the researched company.",
+          "evidence_snippet": "Publer, Social Champ, Metricool, and CoSchedule all offer real free plans, and unlike Buffer's, none of them cap your account at a lifetime total of 8 channel connections.",
+          "published_at": "2026-07-28",
+          "discovered_at": "2026-12-01T20:11:29+00:00"
+        },
+        {
+          "id": 3,
+          "source_id": 49,
+          "name": "Sprout Social",
+          "url": "https://www.saasswitcher.com/blog/buffer-alternatives",
+          "type": "competitor",
+          "reason": "Approved page excerpt. The fetched page compares this provider with the researched company.",
+          "evidence_snippet": "Sprout Social, Hootsuite, and Vista Social all include some form of listening or competitive tracking, a feature Buffer doesn't offer at any plan level.",
+          "published_at": "2026-07-28",
+          "discovered_at": "2026-12-01T20:11:29+00:00"
+        },
+        {
+          "id": 2,
+          "source_id": 49,
+          "name": "Later",
+          "url": "https://www.saasswitcher.com/blog/buffer-alternatives",
+          "type": "competitor",
+          "reason": "Approved page excerpt. The fetched page compares this provider with the researched company.",
+          "evidence_snippet": "If you're posting mostly to Instagram and TikTok and want a visual-first calendar, Later or Sked Social will feel more natural than Buffer's list view.",
+          "published_at": "2026-07-28",
+          "discovered_at": "2026-12-01T20:11:29+00:00"
+        },
+        {
+          "id": 1,
+          "source_id": 49,
+          "name": "Hootsuite",
+          "url": "https://www.saasswitcher.com/blog/buffer-alternatives",
+          "type": "competitor",
+          "reason": "Approved page excerpt. The fetched page compares this provider with the researched company.",
+          "evidence_snippet": "Sprout Social, Hootsuite, and Vista Social all include some form of listening or competitive tracking, a feature Buffer doesn't offer at any plan level.",
+          "published_at": "2026-07-28",
+          "discovered_at": "2026-12-01T20:11:29+00:00"
+        }
+      ],
+      "approved_sources": [
+        {
+          "id": 24,
+          "category": "Competitors",
+          "url": "https://saascompared.io/blog/best-social-media-management-tools/",
+          "title": "Best Social Media Management Tools in 2026: Scheduling, Analytics & More",
+          "reason": "Matched search terms: buffer, media, social. Publish date unknown. Search listing points to saascompared.io; publisher and content unchecked.",
+          "specific_score": 3,
+          "recent_score": 0,
+          "credible_score": 1,
+          "status": "approved",
+          "health": "unavailable",
+          "last_checked": "2026-12-01T20:14:01+00:00",
+          "origin": "DuckDuckGo",
+          "publisher": null,
+          "publisher_url": null,
+          "evidence_snippet": "We tested the top social media management platforms. Compare Buffer, Hootsuite, Later, Sprout Social, and SocialBee on features, pricing, and value.",
+          "published_at": null,
+          "discovered_at": "2026-12-01T20:11:29+00:00"
+        },
+        {
+          "id": 49,
+          "category": "Competitors",
+          "url": "https://www.saasswitcher.com/blog/buffer-alternatives",
+          "title": "15 Best Buffer Alternatives in 2026 (with the channel pricing math)",
+          "reason": "Matched search terms: buffer. Publish date unknown. Search listing points to saasswitcher.com; publisher and content unchecked.",
+          "specific_score": 1,
+          "recent_score": 0,
+          "credible_score": 1,
+          "status": "approved",
+          "health": "healthy",
+          "last_checked": "2026-12-01T20:14:05+00:00",
+          "origin": "DuckDuckGo",
+          "publisher": null,
+          "publisher_url": null,
+          "evidence_snippet": "I tested 15 Buffer alternatives in 2026 on per-channel pricing, free plans, and AI tools, comparing Metricool, SocialPilot, Later, Sprout Social for teams.",
+          "published_at": null,
+          "discovered_at": "2026-12-01T20:11:29+00:00"
+        },
+        {
+          "id": 40,
+          "category": "Market",
+          "url": "https://www.socialpilot.co/blog/social-media-updates",
+          "title": "Social Media Updates November 2026: What Changed",
+          "reason": "Matched search terms: creator, media, social, updates. Publish date unknown. Search listing points to socialpilot.co; publisher and content unchecked.",
+          "specific_score": 4,
+          "recent_score": 0,
+          "credible_score": 1,
+          "status": "approved",
+          "health": "healthy",
+          "last_checked": "2026-12-01T20:14:07+00:00",
+          "origin": "DuckDuckGo",
+          "publisher": null,
+          "publisher_url": null,
+          "evidence_snippet": "Social Media Updates 2026: What's Changing Across Platforms (Updated Monthly) Here are the November 2026 social media updates that change how you repurpose content, and how you measure what works. This was the month X started rewarding the original creator when others reuse.",
+          "published_at": null,
+          "discovered_at": "2026-12-01T20:11:29+00:00"
+        }
+      ],
+      "source_decisions": {
+        "24": [
+          {
+            "status": "approved",
+            "changed_at": "2026-12-01T20:13:54+00:00"
+          }
+        ],
+        "49": [
+          {
+            "status": "approved",
+            "changed_at": "2026-12-01T20:13:54+00:00"
+          }
+        ],
+        "40": [
+          {
+            "status": "approved",
+            "changed_at": "2026-12-01T20:11:29+00:00"
+          }
+        ]
+      },
+      "discovery_runs": [
+        {
+          "id": 5,
+          "status": "partial",
+          "started": "2026-12-01T20:23:37+00:00",
+          "finished": "2026-12-01T20:24:39+00:00",
+          "plan": {
+            "Customers": [
+              "Buffer customer reviews",
+              "social media scheduling creator analytics platform updates customer forum"
+            ],
+            "Competitors": [
+              "Buffer alternatives comparison",
+              "buffer manage social media share content everywhere consistently leading providers comparison"
+            ],
+            "Market": [
+              "social media scheduling creator analytics platform updates latest announcements",
+              "social media scheduling creator analytics platform updates regulation guidance"
+            ],
+            "Internal": [],
+            "scope_review": {
+              "focus": "Social media scheduling, creator analytics, and social media platform updates."
+            }
+          },
+          "failures": [
+            {
+              "provider": "LLM",
+              "message": "The configured model did not return valid schema-conforming JSON after a retry. Used a public-keyword plan instead."
+            },
+            {
+              "provider": "Google News RSS",
+              "category": "Customers",
+              "query": "Buffer customer reviews",
+              "message": "Google News RSS redirected (HTTP 302); search stopped."
+            }
+          ],
+          "source_count": 48,
+          "competitor_count": 5
+        },
+        {
+          "id": 4,
+          "status": "partial",
+          "started": "2026-12-01T20:20:58+00:00",
+          "finished": "2026-12-01T20:22:30+00:00",
+          "plan": {
+            "Customers": [
+              "Buffer customer reviews",
+              "social media scheduling creator analytics platform updates customer forum"
+            ],
+            "Competitors": [
+              "Buffer alternatives comparison",
+              "buffer manage social media share content everywhere consistently leading providers comparison"
+            ],
+            "Market": [
+              "social media scheduling creator analytics platform updates latest announcements",
+              "social media scheduling creator analytics platform updates regulation guidance"
+            ],
+            "Internal": [],
+            "scope_review": {
+              "focus": "Social media scheduling, creator analytics, and social media platform updates."
+            }
+          },
+          "failures": [
+            {
+              "provider": "LLM",
+              "message": "The configured model did not return valid schema-conforming JSON after a retry. Used a public-keyword plan instead."
+            },
+            {
+              "provider": "Google News RSS",
+              "category": "Customers",
+              "query": "Buffer customer reviews",
+              "message": "Google News RSS redirected (HTTP 302); search stopped."
+            }
+          ],
+          "source_count": 48,
+          "competitor_count": 5
+        },
+        {
+          "id": 3,
+          "status": "partial",
+          "started": "2026-12-01T20:15:33+00:00",
+          "finished": "2026-12-01T20:16:57+00:00",
+          "plan": {
+            "Customers": [
+              "Buffer customer reviews",
+              "social media scheduling creator analytics platform updates customer forum"
+            ],
+            "Competitors": [
+              "Buffer alternatives comparison",
+              "use buffer manage social media you can share leading providers comparison"
+            ],
+            "Market": [
+              "social media scheduling creator analytics platform updates latest announcements",
+              "social media scheduling creator analytics platform updates regulation guidance"
+            ],
+            "Internal": [],
+            "scope_review": {
+              "focus": "Social media scheduling, creator analytics, and social media platform updates."
+            }
+          },
+          "failures": [
+            {
+              "provider": "LLM",
+              "message": "The configured model did not return valid schema-conforming JSON after a retry. Used a public-keyword plan instead."
+            },
+            {
+              "provider": "Google News RSS",
+              "category": "Customers",
+              "query": "Buffer customer reviews",
+              "message": "Google News RSS redirected (HTTP 302); search stopped."
+            }
+          ],
+          "source_count": 48,
+          "competitor_count": 5
+        },
+        {
+          "id": 2,
+          "status": "partial",
+          "started": "2026-12-01T20:12:52+00:00",
+          "finished": "2026-12-01T20:15:32+00:00",
+          "plan": {
+            "Customers": [
+              "Buffer customer reviews",
+              "social media scheduling creator analytics platform updates customer forum"
+            ],
+            "Competitors": [
+              "Buffer alternatives comparison",
+              "use buffer manage social media you can share leading providers comparison"
+            ],
+            "Market": [
+              "social media scheduling creator analytics platform updates latest announcements",
+              "social media scheduling creator analytics platform updates regulation guidance"
+            ],
+            "Internal": [],
+            "scope_review": {
+              "focus": "Social media scheduling, creator analytics, and social media platform updates."
+            }
+          },
+          "failures": [
+            {
+              "provider": "LLM",
+              "message": "ollama did not return a valid HTTP response. Check the provider settings. Used a public-keyword plan instead."
+            },
+            {
+              "provider": "Google News RSS",
+              "category": "Customers",
+              "query": "Buffer customer reviews",
+              "message": "Google News RSS redirected (HTTP 302); search stopped."
+            }
+          ],
+          "source_count": 48,
+          "competitor_count": 5
+        },
+        {
+          "id": 1,
+          "status": "partial",
+          "started": "2026-12-01T20:10:14+00:00",
+          "finished": "2026-12-01T20:11:29+00:00",
+          "plan": {
+            "Customers": [
+              "Buffer customer reviews",
+              "social media scheduling creator analytics platform updates customer forum"
+            ],
+            "Competitors": [
+              "Buffer alternatives comparison",
+              "use buffer manage social media you can share leading providers comparison"
+            ],
+            "Market": [
+              "social media scheduling creator analytics platform updates latest announcements",
+              "social media scheduling creator analytics platform updates regulation guidance"
+            ],
+            "Internal": [],
+            "scope_review": {
+              "focus": "Social media scheduling, creator analytics, and social media platform updates."
+            }
+          },
+          "failures": [
+            {
+              "provider": "LLM",
+              "message": "The configured model did not return valid schema-conforming JSON after a retry. Used a public-keyword plan instead."
+            },
+            {
+              "provider": "Google News RSS",
+              "category": "Customers",
+              "query": "Buffer customer reviews",
+              "message": "Google News RSS redirected (HTTP 302); search stopped."
+            }
+          ],
+          "source_count": 48,
+          "competitor_count": 5
+        }
+      ],
+      "crawl_runs": [
+        {
+          "id": 2,
+          "trigger": "manual",
+          "status": "partial",
+          "started": "2026-12-01T20:13:54+00:00",
+          "finished": "2026-12-01T20:14:07+00:00",
+          "error": "1 source check(s) had failures. See source results.",
+          "counts": {
+            "sources_checked": 3,
+            "source_failures": 1,
+            "new": 1,
+            "unchanged": 1,
+            "sources_deferred": 0
+          }
+        },
+        {
+          "id": 1,
+          "trigger": "scheduler",
+          "status": "completed",
+          "started": "2026-12-01T20:12:00+00:00",
+          "finished": "2026-12-01T20:12:04+00:00",
+          "error": null,
+          "counts": {
+            "new": 1,
+            "sources_checked": 1,
+            "source_failures": 0,
+            "sources_deferred": 0
+          }
+        }
+      ],
+      "latest_crawl_source_results": [
+        {
+          "id": 2,
+          "run_id": 2,
+          "source_id": 24,
+          "health": "unavailable",
+          "checked_at": "2026-12-01T20:14:01+00:00",
+          "counts": {},
+          "failures": [
+            {
+              "url": "https://saascompared.io/blog/best-social-media-management-tools/",
+              "error": "saascompared.io could not be reached (ReadTimeout)."
+            }
+          ],
+          "title": "Best Social Media Management Tools in 2026: Scheduling, Analytics & More",
+          "url": "https://saascompared.io/blog/best-social-media-management-tools/"
+        },
+        {
+          "id": 3,
+          "run_id": 2,
+          "source_id": 49,
+          "health": "healthy",
+          "checked_at": "2026-12-01T20:14:05+00:00",
+          "counts": {
+            "new": 1
+          },
+          "failures": [],
+          "title": "15 Best Buffer Alternatives in 2026 (with the channel pricing math)",
+          "url": "https://www.saasswitcher.com/blog/buffer-alternatives"
+        },
+        {
+          "id": 4,
+          "run_id": 2,
+          "source_id": 40,
+          "health": "healthy",
+          "checked_at": "2026-12-01T20:14:07+00:00",
+          "counts": {
+            "unchanged": 1
+          },
+          "failures": [],
+          "title": "Social Media Updates November 2026: What Changed",
+          "url": "https://www.socialpilot.co/blog/social-media-updates"
+        }
+      ],
+      "jobs": [
+        {
+          "id": 2,
+          "job": "crawl",
+          "trigger": "manual",
+          "slot": null,
+          "status": "partial",
+          "started": "2026-12-01T20:13:54+00:00",
+          "finished": "2026-12-01T20:14:07+00:00",
+          "error": "1 source check(s) had failures. See source results.",
+          "details": {
+            "crawl": {
+              "id": 2,
+              "status": "partial",
+              "counts": {
+                "sources_checked": 3,
+                "source_failures": 1,
+                "new": 1,
+                "unchanged": 1,
+                "sources_deferred": 0
+              }
+            }
+          }
+        },
+        {
+          "id": 1,
+          "job": "brief",
+          "trigger": "scheduler",
+          "slot": "2026-11-30",
+          "status": "completed",
+          "started": "2026-12-01T20:12:00+00:00",
+          "finished": "2026-12-01T20:12:51+00:00",
+          "error": null,
+          "details": {
+            "crawl": {
+              "id": 1,
+              "status": "completed",
+              "counts": {
+                "new": 1,
+                "sources_checked": 1,
+                "source_failures": 0,
+                "sources_deferred": 0
+              }
+            },
+            "analysis": {
+              "significant": 1,
+              "ignored": 0,
+              "deferred": 0,
+              "private_skipped": 0,
+              "errors": []
+            },
+            "brief_id": 1
+          }
+        }
+      ],
+      "signals": [
+        {
+          "id": 1,
+          "document_id": 1,
+          "source_id": 40,
+          "category": "Market",
+          "competitor": null,
+          "title": "Social Media Updates 2026: What’s Changing Across Platforms (Updated Monthly)",
+          "what_happened": "Clips and photo reposts on X now count impressions for both accounts, including toward the original creator’s Creator Rewards.",
+          "event_date": null,
+          "published_at": "2026-11-30",
+          "discovered_at": "2026-12-01T20:12:04+00:00",
+          "source_url": "https://www.socialpilot.co/blog/social-media-updates",
+          "evidence_snippet": "Clips and photo reposts on X now count impressions for both accounts, including toward the original creator’s Creator Rewards.",
+          "verified": true,
+          "verification_status": "VERIFIED",
+          "why_it_matters": "This change affects creators and small teams by giving them a better understanding of how their content is being shared and monetized on the platform.",
+          "business_area": "social media scheduling and reporting",
+          "type": "neutral",
+          "suggested_action": "Monitor the changes and adjust your social media scheduling and reporting strategies accordingly.",
+          "suggested_owner": "Buffer",
+          "urgency": 0,
+          "relevance": 100,
+          "impact": 80,
+          "credibility": 55,
+          "recency": 94,
+          "novelty": 100,
+          "rank_score": 72.65,
+          "rank_explanation": "This change affects creators and small teams by giving them a better understanding of how their content is being shared and monetized on the platform. Rank 72.65/100: relevance 100/100 (weight 25%), impact 80/100 (weight 25%), urgency 0/100 (weight 15%), credibility 55/100 (weight 15%), recency 94/100 (weight 10%), novelty 100/100 (weight 10%).",
+          "reliability": 20,
+          "evidence_strength": 90,
+          "strategic_relevance": 100,
+          "interpretation_flag": true,
+          "approved_source_url": "https://www.socialpilot.co/blog/social-media-updates"
+        }
+      ],
+      "briefs": [
+        {
+          "id": 1,
+          "week": "2026-11-30",
+          "created_at": "2026-12-01T20:12:51+00:00",
+          "updated_at": "2026-12-01T20:12:51+00:00"
+        }
+      ],
+      "initial_competitors": [
+        {
+          "id": 5,
+          "source_id": 49,
+          "name": "SocialPilot",
+          "url": "https://www.saasswitcher.com/blog/buffer-alternatives",
+          "type": "competitor",
+          "reason": "Unverified search listing. The comparison explicitly lists this provider as an alternative.",
+          "evidence_snippet": "I tested 15 Buffer alternatives in 2026 on per-channel pricing, free plans, and AI tools, comparing Metricool, SocialPilot, Later, Sprout Social for teams",
+          "published_at": null,
+          "discovered_at": "2026-12-01T20:11:29+00:00"
+        },
+        {
+          "id": 4,
+          "source_id": 49,
+          "name": "Metricool",
+          "url": "https://www.saasswitcher.com/blog/buffer-alternatives",
+          "type": "competitor",
+          "reason": "Unverified search listing. The comparison explicitly lists this provider as an alternative.",
+          "evidence_snippet": "I tested 15 Buffer alternatives in 2026 on per-channel pricing, free plans, and AI tools, comparing Metricool, SocialPilot, Later, Sprout Social for teams",
+          "published_at": null,
+          "discovered_at": "2026-12-01T20:11:29+00:00"
+        },
+        {
+          "id": 3,
+          "source_id": 24,
+          "name": "Sprout Social",
+          "url": "https://saascompared.io/blog/best-social-media-management-tools/",
+          "type": "competitor",
+          "reason": "Unverified search listing. The comparison explicitly lists this provider as an alternative.",
+          "evidence_snippet": "Compare Buffer, Hootsuite, Later, Sprout Social, and SocialBee on features, pricing, and value",
+          "published_at": null,
+          "discovered_at": "2026-12-01T20:11:29+00:00"
+        },
+        {
+          "id": 2,
+          "source_id": 24,
+          "name": "Later",
+          "url": "https://saascompared.io/blog/best-social-media-management-tools/",
+          "type": "competitor",
+          "reason": "Unverified search listing. The comparison explicitly lists this provider as an alternative.",
+          "evidence_snippet": "Compare Buffer, Hootsuite, Later, Sprout Social, and SocialBee on features, pricing, and value",
+          "published_at": null,
+          "discovered_at": "2026-12-01T20:11:29+00:00"
+        },
+        {
+          "id": 1,
+          "source_id": 24,
+          "name": "Hootsuite",
+          "url": "https://saascompared.io/blog/best-social-media-management-tools/",
+          "type": "competitor",
+          "reason": "Unverified search listing. The comparison explicitly lists this provider as an alternative.",
+          "evidence_snippet": "Compare Buffer, Hootsuite, Later, Sprout Social, and SocialBee on features, pricing, and value",
+          "published_at": null,
+          "discovered_at": "2026-12-01T20:11:29+00:00"
+        }
+      ],
+      "scheduled_brief": {
+        "id": 1,
+        "week": "2026-11-30",
+        "markdown": "# Monday Morning Brief — Buffer\n\nWeek of **2026-11-30** · Evidence window: 2026-11-23 through 2026-12-01 (UTC).\n\n## Executive Summary\n\n- **Social Media Updates 2026: What’s Changing Across Platforms (Updated Monthly)** · VERIFIED · [S1] — **INTERPRETATION:** This change affects creators and small teams by giving them a better understanding of how their content is being shared and monetized on the platform.\n\n## Customer Signals\n\nNo meaningful development identified in monitored evidence.\nNo approved customers sources were configured.\n\n## Competitor Intelligence\n\nNo meaningful development identified in monitored evidence.\nNo approved competitors sources were configured.\n\n## Market Intelligence\n\n- **Social Media Updates 2026: What’s Changing Across Platforms (Updated Monthly)** [S1] · 2026-11-30 — **VERIFIED:** “Clips and photo reposts on X now count impressions for both accounts, including toward the original creator’s Creator Rewards.” **INTERPRETATION:** This change affects creators and small teams by giving them a better understanding of how their content is being shared and monetized on the platform.\n\n## Internal Business Intelligence\n\nNo meaningful development identified in monitored evidence.\nNo approved internal sources were configured.\n\n## Opportunities Identified\n\nNo meaningful development identified in monitored evidence.\n\n## Risks & Threats\n\nNo meaningful development identified in monitored evidence.\n\n## Recommended Actions for This Week\n\n- **Low · Buffer:** Monitor the changes and adjust your social media scheduling and reporting strategies accordingly. [S1] — This change affects creators and small teams by giving them a better understanding of how their content is being shared and monetized on the platform.\n\n## What We Should Watch\n\n- **Social Media Updates 2026: What’s Changing Across Platforms (Updated Monthly)** [S1] · VERIFIED — **Why monitor:** This change affects creators and small teams by giving them a better understanding of how their content is being shared and monetized on the platform. **Next check:** Monitor the changes and adjust your social media scheduling and reporting strategies accordingly.\n\n## Source Appendix\n\n- **S1 — Social Media Updates 2026: What’s Changing Across Platforms (Updated Monthly)** · Source: Social Media Updates November 2026: What Changed · [Item link](<https://www.socialpilot.co/blog/social-media-updates>) · Published: 2026-11-30 · First observed: 2026-12-01T20:12:04+00:00 · VERIFIED · Evidence strength: 90/100 · “Clips and photo reposts on X now count impressions for both accounts, including toward the original creator’s Creator Rewards.”\n",
+        "created_at": "2026-12-01T20:12:51+00:00",
+        "updated_at": "2026-12-01T20:12:51+00:00",
+        "actions": [
+          {
+            "id": 1,
+            "brief_id": 1,
+            "signal_id": 1,
+            "action": "Monitor the changes and adjust your social media scheduling and reporting strategies accordingly.",
+            "owner": "Buffer",
+            "priority": "Low",
+            "reason": "This change affects creators and small teams by giving them a better understanding of how their content is being shared and monetized on the platform.",
+            "status": "open"
+          }
+        ]
+      }
+    }
+  }
+}

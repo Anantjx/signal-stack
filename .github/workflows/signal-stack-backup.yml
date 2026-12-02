@@ -1,0 +1,31 @@
+name: Signal Stack scheduler backup
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: signal-stack-backup
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      SIGNAL_STACK_URL: ${{ vars.SIGNAL_STACK_URL }}
+      SCHEDULER_TOKEN: ${{ secrets.SIGNAL_STACK_SCHEDULER_TOKEN }}
+    steps:
+      - name: Ask the deployed scheduler to claim due slots
+        shell: bash
+        run: |
+          if [[ -z "$SIGNAL_STACK_URL" || -z "$SCHEDULER_TOKEN" ]]; then
+            echo 'Set SIGNAL_STACK_URL and SIGNAL_STACK_SCHEDULER_TOKEN to enable backup dispatch.'
+            exit 0
+          fi
+          curl --proto '=https' --fail-with-body --silent --show-error --retry 2 --max-time 30 \
+            --request POST --header "Authorization: Bearer $SCHEDULER_TOKEN" \
+            "${SIGNAL_STACK_URL%/}/scheduled/dispatch"

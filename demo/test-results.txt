@@ -1,0 +1,21 @@
+Python 3.11.18
+Command: python -m pytest -q
+
+.....................                                                    [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\AKASH\edxso\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+21 passed, 1 warning in 23.49s
+
+Live local demo checks:
+- Approved public versions (exact hash, distinct document IDs): 17 MeetUniversity, 29 Automattic, 11 Starbucks. The CSV matches all 48 live approval decisions.
+- All three demo companies: 10 saved interview turns each. MeetUniversity: two follow-ups, one skip, and seven reviewed, evidence-backed competitor profiles.
+- Three three-page PDFs: five exact source links and three supported opportunities per company.
+- Starbucks audit job 10: partial; 9 approved sources flagged and 10 suggestions. Source 164, the Commission's EUDR due-diligence guide, was approved and fetched in crawl 9. The remaining access failures stayed in the log.
+- Starbucks discovery run 8 returned five candidates. Automattic discovery retained provider failures and showed no reliable shortlist after a first unverified own-product listing was removed.
+- Fresh Buffer workspace: verified official-site description, 48 suggestions and 5 unverified competitor leads on the first discovery, with no preloaded source URLs or competitor names. Final rediscovery kept all five profile IDs and upgraded them with verbatim quotes checked against an approved HTML document. The other comparison's access failure was retained.
+- Buffer scheduled job 1 (weekly slot 2026-11-30): completed in 51 seconds, fetched one approved page, and used local Ollama qwen2.5:1.5b to produce one ranked, cited development. The citation matches an exact-hash HTML observation, and PDF export passed. A regression test covers substituting a suggested owner role when the model supplies the company name.
+- Streamlit walkthrough navigation and playback passed in Chrome via Playwright. The 6:42 recording includes the separate Buffer scheduler and brief views.
