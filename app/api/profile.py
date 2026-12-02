@@ -1,7 +1,7 @@
 """Editable company profile and research runs."""
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException, Request
-from sqlalchemy import select, text, update
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Request, Response
+from sqlalchemy import literal, select, text, update
 from sqlalchemy.dialects.sqlite import insert
 from sqlalchemy.orm import Session
 
@@ -58,12 +58,23 @@ def edit_profile(data: ProfileIn, company: CurrentCompany, db: DB) -> ProfileOut
 
 
 @router.post("/research-runs", response_model=ResearchRunOut, status_code=202)
-def queue_research(company: CurrentCompany, db: DB, tasks: BackgroundTasks, request: Request) -> ResearchRunOut:
-    statement = insert(ResearchRun).values(company_id=company.id).on_conflict_do_nothing(
+def queue_research(company: CurrentCompany, db: DB, tasks: BackgroundTasks, request: Request,
+                   response: Response, initial_only: bool = False) -> ResearchRunOut:
+    previous = select(ResearchRun).where(ResearchRun.company_id == company.id)
+    if initial_only:
+        statement = insert(ResearchRun).from_select(
+            [ResearchRun.company_id], select(literal(company.id)).where(~previous.exists()),
+        )
+    else:
+        statement = insert(ResearchRun).values(company_id=company.id)
+    statement = statement.on_conflict_do_nothing(
         index_elements=[ResearchRun.company_id], index_where=text("status = 'running'"),
     ).returning(ResearchRun)
     run = db.scalars(statement).first()
     if run is None:
+        if initial_only:
+            response.status_code = 200
+            return ResearchRunOut.model_validate(db.scalars(previous.order_by(ResearchRun.id.desc()).limit(1)).one())
         raise HTTPException(409, "Research is already running for this company.")
     result = ResearchRunOut.model_validate(run)
     db.commit()

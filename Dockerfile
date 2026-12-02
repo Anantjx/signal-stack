@@ -12,6 +12,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY --chown=signalstack:signalstack app/ app/
 COPY --chown=signalstack:signalstack ui/ ui/
 COPY --chown=signalstack:signalstack deploy/ deploy/
+COPY --chown=signalstack:signalstack .streamlit/ .streamlit/
 
 ENV HOME=/home/signalstack \
     PYTHONUNBUFFERED=1 \

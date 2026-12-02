@@ -35,28 +35,53 @@ with st.expander("Upload an internal document"):
 sources = api("GET", f"{path}/sources")
 if not sources:
     st.info("Add, upload or discover a source to review.")
+    st.page_link("views/signal_stack.py", label="Find sources", icon=":material/search:")
     st.stop()
-st.dataframe([{ "Title": row["title"], "Category": row["category"], "Decision": row["status"], "Health": row["health"],
-                "Specific": row["specific_score"], "Recent": row["recent_score"], "Credible": row["credible_score"],
-                "Last checked": row["last_checked"]} for row in sources], hide_index=True)
+
+pending = [row["id"] for row in sources if row["status"] == "discovered"]
+approved = sum(row["status"] == "approved" for row in sources)
+left, right = st.columns(2)
+left.metric("Awaiting review", len(pending))
+right.metric("Approved sources", approved)
+if approved:
+    st.page_link("views/briefs.py", label="Open Monday Brief", icon=":material/arrow_forward:")
+
 by_id = {row["id"]: row for row in sources}
-source_id = st.selectbox("Review source", list(by_id), key=f"source_{company['id']}",
-                         format_func=lambda key: f"{by_id[key]['title']} · {by_id[key]['category']}")
+options = pending + [row["id"] for row in sources if row["status"] != "discovered"]
+source_key = f"source_{company['id']}"
+next_id = st.session_state.pop(f"next_{source_key}", None)
+if next_id in by_id:
+    st.session_state[source_key] = next_id
+source_id = st.selectbox("Review source", options, key=source_key,
+                          format_func=lambda key: f"{by_id[key]['title']} · {by_id[key]['category']}")
 source = by_id[source_id]
-st.text(source["reason"])
-if source["evidence_snippet"]:
-    st.text(source["evidence_snippet"])
-if source["url"].startswith(("http://", "https://")):
-    st.link_button("Open source", source["url"])
-approve, remove = st.columns(2)
-decision = None
-if approve.button("Approve source", disabled=source["status"] == "approved"):
-    decision = "approved"
-if remove.button("Remove source", disabled=source["status"] == "removed"):
-    decision = "removed"
-if decision:
-    api("PATCH", f"{path}/sources/{source_id}", {"status": decision})
-    st.rerun()
+with st.container(border=True):
+    st.text(source["title"])
+    st.caption(f"{source['status'].title()} · Specific {source['specific_score']}/5 · "
+               f"Recent {source['recent_score']}/5 · Credible {source['credible_score']}/5")
+    st.text(source["reason"])
+    if source["evidence_snippet"]:
+        st.text(source["evidence_snippet"])
+    if source["url"].startswith(("http://", "https://")):
+        st.link_button("Open source", source["url"])
+    approve, remove = st.columns(2)
+    decision = None
+    if approve.button("Approve source", type="primary", disabled=source["status"] == "approved"):
+        decision = "approved"
+    if remove.button("Remove source", disabled=source["status"] == "removed"):
+        decision = "removed"
+    if decision:
+        api("PATCH", f"{path}/sources/{source_id}", {"status": decision})
+        remaining = next((key for key in pending if key != source_id), None)
+        if source_id in pending and remaining is not None:
+            st.session_state[f"next_{source_key}"] = remaining
+        st.toast(f"Source {decision}.")
+        st.rerun()
+with st.expander("All sources and health"):
+    st.dataframe([{"Title": row["title"], "Category": row["category"], "Decision": row["status"],
+                   "Health": row["health"], "Specific": row["specific_score"], "Recent": row["recent_score"],
+                   "Credible": row["credible_score"], "Last checked": row["last_checked"]} for row in sources],
+                 hide_index=True)
 with st.expander("Review history and document versions"):
     events = api("GET", f"{path}/sources/{source_id}/history")
     if events:

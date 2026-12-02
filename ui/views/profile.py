@@ -4,6 +4,7 @@ import pandas as pd
 import streamlit as st
 
 from ui.api_client import api, current_company
+from ui.run_status import watch_runs
 
 st.title("Company Profile")
 company = current_company()
@@ -18,25 +19,19 @@ key = f"profile_snapshot_{company['id']}"
 research, refresh = st.columns(2)
 if research.button("Research public website", disabled=running):
     api("POST", runs_path)
+    st.session_state.pop(key, None)
     st.rerun()
 if refresh.button("Refresh results"):
     st.session_state.pop(key, None)
     st.rerun()
 
-if running:
-    @st.fragment(run_every=3)
-    def show_progress() -> None:
-        if api("GET", runs_path)[0]["status"] != "running":
-            st.session_state.pop(key, None)
-            st.rerun()
-        st.info("Research is running. Profile facts will appear here when it's done.")
-
-    show_progress()
+if watch_runs(runs_path, runs, "Research is running. Profile facts will appear here when it's done.", reset_key=key):
     st.page_link("views/interview.py", label="Continue to interview")
     st.stop()
 
 if latest:
-    st.caption(f"Latest research: {latest['status']} · {latest['fact_count']} facts saved · {latest['finished']}")
+    summary = f"Latest research: {latest['status']} · {latest['fact_count']} facts saved"
+    (st.success if latest["status"] == "completed" else st.info)(summary)
     if latest["error"]:
         st.warning(latest["error"])
 
@@ -61,6 +56,8 @@ frame["use_for_discovery"] = frame["use_for_discovery"].astype("boolean")
 
 st.subheader("Profile facts")
 st.caption("Verified rows cite a URL. Enable Public discovery only for facts safe to use in public searches.")
+if not profile["facts"]:
+    st.info("Add what you know below, or continue to the interview while you gather more information.")
 with st.form(f"profile_{company['id']}_{profile['version']}"):
     frame = st.data_editor(
         frame, num_rows="dynamic", hide_index=True, disabled=["id"],
@@ -88,4 +85,6 @@ with st.form(f"profile_{company['id']}_{profile['version']}"):
         st.rerun()
 if st.session_state.pop("profile_saved", False):
     st.success("Profile saved.")
-st.page_link("views/interview.py", label="Continue to interview")
+interview, discovery = st.columns(2)
+interview.page_link("views/interview.py", label="Continue to interview", icon=":material/chat:")
+discovery.page_link("views/signal_stack.py", label="Find sources", icon=":material/arrow_forward:")

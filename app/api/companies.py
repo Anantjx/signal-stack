@@ -2,7 +2,7 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Response
 from sqlalchemy import select
 from sqlalchemy.dialects.sqlite import insert
 from sqlalchemy.orm import Session
@@ -31,10 +31,12 @@ def list_companies(db: DB) -> list[CompanyOut]:
 
 
 @router.post("", response_model=CompanyOut, status_code=201)
-def create_company(data: CompanyIn, db: DB) -> Company:
+def create_company(data: CompanyIn, db: DB, response: Response, reuse_existing: bool = False) -> Company:
     statement = insert(Company).values(**data.model_dump()).on_conflict_do_nothing(index_elements=[Company.website])
     if db.execute(statement).rowcount == 0:
-        raise HTTPException(409, "A company with that website already exists.")
+        if not reuse_existing:
+            raise HTTPException(409, "A company with that website already exists.")
+        response.status_code = 200
     company = db.scalars(select(Company).where(Company.website == data.website)).one()
     db.commit()
     return company

@@ -3,19 +3,57 @@
 import streamlit as st
 
 from ui.api_client import api, current_company
+from ui.run_status import watch_runs
 
 st.title("Signal Stack")
 company = current_company()
 path = f"/companies/{company['id']}"
-st.caption("Discovery uses the profile facts and interview answers you marked for public discovery. Results require approval.")
-st.caption('For a scope change, edit an opted-in profile fact named "Monitoring focus", then run discovery again.')
-st.page_link("views/source_manager.py", label="Review, approve or upload sources")
-if st.button("Run source discovery", type="primary"):
-    api("POST", f"{path}/discovery-runs")
-    st.rerun()
-st.button("Refresh discovery results")
+runs_path = f"{path}/discovery-runs"
+runs = api("GET", runs_path)
+st.text(company["name"])
+st.caption("Find public evidence about customers, competitors and the market. You choose which sources to monitor.")
+sources = api("GET", f"{path}/sources")
+discovered = [source for source in sources if source["status"] == "discovered"]
+approved = [source for source in sources if source["status"] == "approved"]
+left, right = st.columns(2)
+left.metric("Ready to review", len(discovered))
+right.metric("Approved for monitoring", len(approved))
+st.page_link("views/source_manager.py", label="Review and approve sources", icon=":material/arrow_forward:")
 
-for run in api("GET", f"{path}/discovery-runs"):
+if not watch_runs(runs_path, runs, "Searching for sources. Results will appear here when the search finishes."):
+    profile = api("GET", f"{path}/profile")
+    interview = api("GET", f"{path}/interview")
+    sharing = any(row["use_for_discovery"] for row in profile["facts"] + interview["turns"])
+    if sharing:
+        if st.button("Run source discovery", type="primary"):
+            api("POST", runs_path)
+            st.rerun()
+        st.caption('Change what to follow by editing the opted-in "Monitoring focus" in Profile.')
+    else:
+        verified = {row["id"] for row in profile["facts"]
+                    if row["status"] == "VERIFIED" and not row["manually_edited"]}
+        with st.container(border=True):
+            st.subheader("Choose what discovery can use")
+            if verified:
+                st.write("You can use the verified website facts below in public searches. This saves your choice for future searches.")
+                st.dataframe([{"Fact": row["fact"], "Value": row["value"], "Source": row["source_url"]}
+                              for row in profile["facts"] if row["id"] in verified], hide_index=True,
+                             column_config={"Source": st.column_config.LinkColumn()})
+                if st.button("Use these public facts and find sources", type="primary"):
+                    facts = [{key: value for key, value in row.items() if key != "manually_edited"}
+                             for row in profile["facts"]]
+                    for row in facts:
+                        row["use_for_discovery"] = row["id"] in verified
+                    api("PUT", f"{path}/profile", {"version": profile["version"], "facts": facts})
+                    st.session_state.pop(f"profile_snapshot_{company['id']}", None)
+                    api("POST", runs_path)
+                    st.rerun()
+            else:
+                st.info("Choose a public profile fact or interview answer to start discovery.")
+            st.page_link("views/profile.py", label="Choose individual facts in Profile")
+            st.page_link("views/interview.py", label="Open interview")
+
+for run in runs:
     with st.expander(f"Run {run['id']} · {run['status']} · {run['started']}"):
         st.write(f"{run['source_count']} source candidates · {run['competitor_count']} competitor or substitute candidates")
         for category in ("Customers", "Competitors", "Market", "Internal"):
@@ -51,20 +89,19 @@ st.subheader("Approved monitoring sources")
 categories = ("Customers", "Competitors", "Market", "Internal")
 for category, tab in zip(categories, st.tabs(categories)):
     with tab:
-        approved = [{"Title": row["title"], "Reason": row["reason"], "Specific": row["specific_score"],
-                     "Recent": row["recent_score"], "Credible": row["credible_score"], "Health": row["health"],
-                     "URL": row["url"] if category != "Internal" else None} for row in sources
-                    if row["status"] == "approved" and row["category"] == category]
-        if approved:
-            st.dataframe(approved, hide_index=True, column_config={"URL": st.column_config.LinkColumn()})
+        rows = [{"Title": row["title"], "Reason": row["reason"], "Specific": row["specific_score"],
+                 "Recent": row["recent_score"], "Credible": row["credible_score"], "Health": row["health"],
+                 "URL": row["url"] if category != "Internal" else None} for row in approved if row["category"] == category]
+        if rows:
+            st.dataframe(rows, hide_index=True, column_config={"URL": st.column_config.LinkColumn()})
         else:
             st.caption(f"No approved {category.lower()} sources yet.")
 
 st.subheader("Suggested sources")
 suggestions = [{"Title": row["title"], "Category": row["category"], "Specific": row["specific_score"],
                 "Recent": row["recent_score"], "Credible": row["credible_score"], "Reason": row["reason"],
-                "Evidence": row["evidence_snippet"], "URL": row["url"]} for row in sources
-               if row["status"] == "discovered" and row["category"] != "Internal"]
+                "Evidence": row["evidence_snippet"], "URL": row["url"]} for row in discovered
+               if row["category"] != "Internal"]
 if suggestions:
     st.dataframe(suggestions, hide_index=True, column_config={"URL": st.column_config.LinkColumn()})
 else:

@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from ui.api_client import api, current_company
+from ui.api_client import ApiError, api, current_company, request
 
 st.title("AI Interview")
 company = current_company()
@@ -13,12 +13,15 @@ turns = state["turns"]
 completed = state["answered_or_skipped"]
 st.progress(completed / state["total"], text=f"{completed} of {state['total']} questions answered or skipped")
 st.caption("Questions use your profile and earlier answers. With Groq or Gemini, that context goes to the configured provider.")
-st.caption("If the model cannot return a usable question, the interview continues with a guided question.")
+notice_key = f"interview_notice_{company['id']}"
+if notice := st.session_state.pop(notice_key, None):
+    st.warning(notice)
 
 if state["complete"]:
     st.success("Interview complete. You can review and edit your answers below.")
+    st.page_link("views/signal_stack.py", label="Find sources", icon=":material/arrow_forward:")
 elif len(turns) == completed:
-    label = "Start interview" if not turns else "Generate next question"
+    label = "Start interview" if not turns else "Continue interview"
     if st.button(label, type="primary"):
         with st.spinner("Generating a question…"):
             api("POST", f"{path}/next")
@@ -32,11 +35,19 @@ else:
     with st.form(f"answer_{company['id']}_{turn['order']}"):
         answer = st.text_area("Your answer", max_chars=1200)
         share = st.checkbox("Use this answer for public discovery")
-        save = st.form_submit_button("Save answer", type="primary")
+        save = st.form_submit_button("Save and continue", type="primary")
         skip = st.form_submit_button("Skip question")
-        if save or skip:
-            api("PUT", f"{path}/{turn['order']}/answer", {"answer": None if skip else answer, "skipped": skip,
-                                                        "use_for_discovery": share and not skip})
+        if save and not answer.strip():
+            st.warning("Enter an answer or choose Skip question.")
+        elif save or skip:
+            updated = api("PUT", f"{path}/{turn['order']}/answer", {"answer": None if skip else answer,
+                          "skipped": skip, "use_for_discovery": share and not skip})
+            if not updated["complete"]:
+                with st.spinner("Preparing the next question…"):
+                    try:
+                        request("POST", f"{path}/next")
+                    except ApiError as error:
+                        st.session_state[notice_key] = f"Progress saved. Use Continue interview to try again. {error}"
             st.rerun()
 
 history = {turn["order"]: turn for turn in turns if turn["answer"] is not None or turn["skipped"]}
