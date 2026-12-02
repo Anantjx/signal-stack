@@ -11,6 +11,8 @@ app_port: 7860
 
 Signal Stack turns company research and approved sources into an intelligence feed and a Monday Morning Brief. Streamlit calls FastAPI, and SQLite keeps your profile, interviews, document history, brief actions, and job logs.
 
+**[Open the public demo](https://anantjx.github.io/signal-stack/)** to see the workflow, watch the recorded app walkthrough, and read the sample briefs. To research a new company or run the scheduler, use the local or Docker setup below.
+
 ## Run locally
 
 Requires Python 3.11. From the project folder in PowerShell:

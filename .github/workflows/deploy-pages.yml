@@ -1,0 +1,41 @@
+name: Publish Signal Stack demo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'demo/reports/**'
+      - 'demo/signal-stack-demo.webm'
+      - '.github/workflows/deploy-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/configure-pages@v5
+      - name: Assemble the public demo
+        run: |
+          mkdir -p _site/reports
+          cp site/index.html site/styles.css _site/
+          cp demo/reports/*.pdf demo/reports/*.md _site/reports/
+          cp demo/signal-stack-demo.webm _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deployment
