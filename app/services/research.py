@@ -103,8 +103,11 @@ def start_research(engine: Engine, run_id: int, name: str, website: str) -> None
     if not any(fact.status == "VERIFIED" for fact in facts):
         home = next((page for page in pages if page.label == "Homepage" and page.description), None)
         if home:
-            facts.append(ResearchFact("Official site description", home.description, "VERIFIED", home.url, home.description))
-            error = f"{error + ' ' if error else ''}Used the homepage's public description as a starting point."
+            description = ResearchFact("Official site description", home.description, "VERIFIED", home.url, home.description)
+            facts = [fact for fact in facts if fact_key(fact.fact) != fact_key(description.fact)]
+            facts.append(description)
+            if error:
+                error += " Saved the homepage's public description."
         elif not facts and not error:
             error = "No grounded profile facts were extracted. Review page results and try again."
     try:

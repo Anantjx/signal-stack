@@ -45,7 +45,6 @@ def test_setup_profile_and_interview_pages(tmp_path, monkeypatch):
         assert not ui.exception
         assert client.get("/companies").json()[0]["name"] == "UI demo"
 
-        ui.switch_page("views/profile.py").run()
         assert ui.title[0].value == "Company Profile" and not ui.exception
         next(button for button in ui.button if button.label == "Save profile").click().run()
         assert not ui.exception

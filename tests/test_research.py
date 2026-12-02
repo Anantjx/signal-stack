@@ -7,7 +7,7 @@ import requests
 
 from app.crawler import robots
 from app.crawler.company import Page, PublicAddressAdapter, collect_pages
-from app.crawler.robots import PublicHTTP, SearchError
+from app.crawler.robots import PublicHTTP, Response, SearchError
 from app.llm.llm import LLM
 from app.services.research import extract_profile
 
@@ -52,6 +52,23 @@ def test_crawl_uses_linked_sections_honors_robots_and_records_blocked_pages(monk
         "Homepage": "fetched", "About": "fetched", "Products": "blocked", "Pricing": "blocked",
     }
     assert "robots.txt" in outcomes[-1]["message"]
+
+
+def test_research_follows_linked_nonprofit_programs(monkeypatch):
+    routes = {
+        f"{HOST}/": b'<h1>Example Foundation</h1><a href="/our-story">Our Story</a>'
+                    b'<a href="/causes">All Causes</a><a href="/donate">Donate</a>',
+        f"{HOST}/our-story": b"<h1>About Example Foundation</h1>",
+        f"{HOST}/causes": b"<h1>Food distribution and education</h1>",
+    }
+
+    def fetch(http, url, hosts):
+        return url, Response(routes[url], 200, content_type="text/html")
+
+    monkeypatch.setattr("app.crawler.company.fetch_public", fetch)
+    pages, outcomes = collect_pages(f"{HOST}/")
+    assert [page.label for page in pages] == ["Homepage", "About", "Programs"]
+    assert all(page["status"] == "fetched" for page in outcomes)
 
 
 def test_public_transport_rejects_nonpublic_dns_addresses(monkeypatch):

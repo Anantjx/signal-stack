@@ -9,22 +9,33 @@ st.title("Company Profile")
 company = current_company()
 st.text(company["name"])
 path = f"/companies/{company['id']}"
-runs = api("GET", f"{path}/research-runs")
+runs_path = f"{path}/research-runs"
+runs = api("GET", runs_path)
 latest = runs[0] if runs else None
 running = latest is not None and latest["status"] == "running"
 key = f"profile_snapshot_{company['id']}"
 
 research, refresh = st.columns(2)
 if research.button("Research public website", disabled=running):
-    api("POST", f"{path}/research-runs")
+    api("POST", runs_path)
     st.rerun()
 if refresh.button("Refresh results"):
     st.session_state.pop(key, None)
     st.rerun()
 
 if running:
-    st.info("Research is running. Refresh results to check for new facts.")
-elif latest:
+    @st.fragment(run_every=3)
+    def show_progress() -> None:
+        if api("GET", runs_path)[0]["status"] != "running":
+            st.session_state.pop(key, None)
+            st.rerun()
+        st.info("Research is running. Profile facts will appear here when it's done.")
+
+    show_progress()
+    st.page_link("views/interview.py", label="Continue to interview")
+    st.stop()
+
+if latest:
     st.caption(f"Latest research: {latest['status']} · {latest['fact_count']} facts saved · {latest['finished']}")
     if latest["error"]:
         st.warning(latest["error"])

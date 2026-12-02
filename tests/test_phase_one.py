@@ -3,6 +3,7 @@ import json
 import sqlite3
 
 from fastapi.testclient import TestClient
+import pytest
 from sqlalchemy.orm import Session
 
 from app.api import interview as interview_api
@@ -125,16 +126,20 @@ def test_adaptive_interview_uses_context_retries_repeats_and_persists_ten_turns(
         assert state["complete"] and state["turns"][1]["answer"] == "Four weeks"
 
 
-def test_research_keeps_public_description_when_model_fails(tmp_path, monkeypatch):
+@pytest.mark.parametrize(("model_reply", "expected_status"), [
+    ("invalid JSON", "partial"),
+    ('{"facts": []}', "completed"),
+])
+def test_research_saves_public_description_when_ai_has_no_facts(tmp_path, monkeypatch, model_reply, expected_status):
     page = Page("Homepage", "https://sample.test/", "Acme Solar", "Solar controllers for commercial rooftops.")
     pages = [{"page": "Homepage", "url": page.url, "status": "fetched"}]
     monkeypatch.setattr(research, "collect_pages", lambda _: ([page], pages))
-    monkeypatch.setattr(research, "from_env", lambda: LLM(lambda *_: "invalid JSON"))
+    monkeypatch.setattr(research, "from_env", lambda: LLM(lambda *_: model_reply))
 
     with TestClient(create_app(tmp_path / "description.sqlite3")) as client:
         path = create_company(client)
         assert client.post(f"{path}/research-runs").status_code == 202
-        assert client.get(f"{path}/research-runs").json()[0]["status"] == "partial"
+        assert client.get(f"{path}/research-runs").json()[0]["status"] == expected_status
         fact, = client.get(f"{path}/profile").json()["facts"]
         assert fact["status"] == "VERIFIED" and not fact["use_for_discovery"]
         assert fact["value"] == fact["evidence_snippet"] == page.description

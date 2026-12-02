@@ -49,7 +49,7 @@ Open [Signal Stack](http://127.0.0.1:8501) or the local [API docs](http://127.0.
 
 The [demo package](demo/README.md) includes three PDF and Markdown briefs, the recorded walkthrough, live collection evidence, the Starbucks focus-change comparison, and a fresh-company validation with Buffer.
 
-1. In **Setup**, enter `MeetUniversity` and `https://www.meetuniversity.com/`, or enter another company's public site. Open **Profile**, refresh results, and inspect the page access and cited facts. Add or correct any missing profile information. Select **Public discovery** only for facts suitable for public search.
+1. In **Setup**, enter `MeetUniversity` and `https://www.meetuniversity.com/`, or enter another organization's public site. After submission, **Profile** opens and shows the results when research finishes. Review the cited facts and add or correct missing information. Select **Public discovery** only for facts suitable for public search.
 2. In **Interview**, generate one question at a time. Save or skip each question; the ten-turn interview adapts to answers. Optionally select public-safe answers for discovery.
 3. In **Signal Stack**, run discovery. Review candidate URLs, reasons, scores, and competitor evidence. Search providers may be blocked or return few candidates; the run shows details. In **Source Manager**, approve useful candidates or add a public article or RSS/Atom feed in a relevant category. Internal CSV, Excel, PDF and text uploads also require approval before monitoring.
 4. In **Settings**, choose **Run monitoring**, then **Refresh run history**. Monitoring crawls approved sources and analyzes new or changed evidence. Open **Intelligence Feed** to inspect ranks, evidence, interpretation, and filters.

@@ -20,8 +20,11 @@ from app.crawler.urls import normalize_url
 SECTIONS = {
     "About": ("about", "about-us", "who-we-are", "our-story", "company"),
     "Products": ("products", "product", "services", "solutions", "offerings", "what-we-do"),
+    "Programs": ("programs", "our-programs", "programmes", "our-programmes", "initiatives", "our-initiatives",
+                 "causes", "our-causes", "all-causes"),
     "Pricing": ("pricing", "prices", "plans", "rates", "fees"),
 }
+FALLBACK_SECTIONS = ("About", "Products", "Pricing")
 RESTRICTED_PATH = re.compile(r"(?:^|/)(?:log-?in|sign-?in|sign-?up|auth|account|checkout)(?:/|$)", re.IGNORECASE)
 
 
@@ -136,8 +139,7 @@ def _section_urls(home: str, soup: BeautifulSoup, hosts: set[str]) -> dict[str, 
                 score += 1
             if score and (category not in best or score > best[category][0]):
                 best[category] = (score, target)
-    return {category: best[category][1] if category in best else urljoin(home, f"/{category.lower()}")
-            for category in SECTIONS}
+    return {category: best[category][1] for category in SECTIONS if category in best}
 
 
 def visible_html(soup: BeautifulSoup) -> str:
@@ -161,7 +163,7 @@ def _extract(soup: BeautifulSoup) -> str:
 
 
 def collect_pages(website: str, http: PublicHTTP | None = None) -> tuple[list[Page], list[dict[str, str]]]:
-    """Try the homepage and each section and report failures alongside readable pages."""
+    """Read the homepage and linked sections, keeping a record of actual access failures."""
     hosts = site_hosts(website)
     client = http or COMPANY_HTTP
     pending = {"Homepage": website}
@@ -178,13 +180,13 @@ def collect_pages(website: str, http: PublicHTTP | None = None) -> tuple[list[Pa
                 soup = public_html(response)
                 fetched[url] = fetched[actual] = (actual, soup)
             actual, soup = fetched[url]
-            if label == "Homepage":
-                pending.update(_section_urls(actual, soup, hosts))
             meta = soup.find("meta", attrs={"name": "description"})
             description = " ".join(meta.get("content", "").split())[:360] if meta else ""
             text = _extract(soup)
             if not text:
                 raise SearchError("No readable text was found on the page.")
+            if label == "Homepage":
+                pending.update(_section_urls(actual, soup, hosts))
             if all(page.url != actual for page in pages):
                 pages.append(Page(label, actual, text, description))
             outcomes.append({"page": label, "url": actual, "status": "fetched"})
@@ -192,5 +194,5 @@ def collect_pages(website: str, http: PublicHTTP | None = None) -> tuple[list[Pa
             status = "blocked" if isinstance(error, SearchError) and error.blocked else "unavailable"
             outcomes.append({"page": label, "url": url, "status": status, "message": str(error)})
             if label == "Homepage":
-                pending.update({key: urljoin(website, f"/{key.lower()}") for key in SECTIONS})
+                pending.update({key: urljoin(website, f"/{key.lower()}") for key in FALLBACK_SECTIONS})
     return pages, outcomes

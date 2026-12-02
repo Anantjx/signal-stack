@@ -6,12 +6,11 @@ from ui.api_client import api
 
 st.title("Company Setup")
 st.write("Add a company to research its public website and start a ten-question interview.")
-if st.session_state.pop("company_created", False):
-    st.success("Company saved. Research is queued; view the Profile page for results.")
 
 with st.form("company_setup", clear_on_submit=True):
     name = st.text_input("Company name", max_chars=250)
-    website = st.text_input("Company website", placeholder="https://example.org", max_chars=2048)
+    website = st.text_input("Company website", placeholder="https://example.org", max_chars=2048,
+                            help="Enter the organization's public website URL.")
     submitted = st.form_submit_button("Create company and research", type="primary")
 if submitted:
     url = website.strip()
@@ -20,8 +19,7 @@ if submitted:
     company = api("POST", "/companies", {"name": name, "website": url})
     st.session_state["new_company_id"] = company["id"]
     api("POST", f"/companies/{company['id']}/research-runs")
-    st.session_state["company_created"] = True
-    st.rerun()
+    st.switch_page("views/profile.py")
 
 active = st.session_state.get("active_company")
 if active:
