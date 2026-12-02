@@ -82,6 +82,8 @@ Run everything with `.\.venv\Scripts\python.exe -m pytest -q`. Tests use temp da
 
 ## Deploy a free demo
 
+For the public demo page, import this repository in Vercel with the **repository root** as the Root Directory. [`vercel.json`](vercel.json) builds the workflow page, sample reports, and video as static files. For an interactive app with company setup, live research, and scheduled runs, deploy the Docker app below.
+
 Create a [Hugging Face Docker Space](https://huggingface.co/docs/hub/spaces-sdks-docker) on CPU Basic and upload or push the source tree with this README. The included [`Dockerfile`](Dockerfile) binds Streamlit and FastAPI internally, with Nginx on port 7860. Set `SIGNAL_STACK_WEB_USER` as a Space variable and `SIGNAL_STACK_WEB_PASSWORD` as a Space secret. Open the direct HTTPS `.hf.space` URL and sign in with those credentials. Set `LLM_PROVIDER` and the matching cloud key as a Space secret; local Ollama is not bundled in the image.
 
 For backup scheduling, configure a random `SIGNAL_STACK_SCHEDULER_TOKEN` on the host and the same GitHub Actions repository secret. Set the GitHub repository variable `SIGNAL_STACK_URL` to the direct HTTPS app URL with no path. The [backup workflow](.github/workflows/signal-stack-backup.yml) runs hourly and can be started manually. Both triggers share the same SQLite job slots. You can disable the local dispatcher and use the backup alone; this reduces timing precision.
